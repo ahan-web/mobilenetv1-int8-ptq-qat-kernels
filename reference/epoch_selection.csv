@@ -1,0 +1,4 @@
+epochs,sum_E_correct,models,images_per_model,mean_E_accuracy_percent
+5,40704,9,5000,90.45333333333333
+10,40734,9,5000,90.52
+20,40671,9,5000,90.38

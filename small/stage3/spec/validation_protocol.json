@@ -1,0 +1,54 @@
+{
+  "training_seeds": [
+    0,
+    1,
+    2
+  ],
+  "sampling_seeds": [
+    0,
+    1,
+    2
+  ],
+  "additional_epochs_new": [
+    5,
+    20
+  ],
+  "calibration_conditions": [
+    {
+      "id": "random_n32_channel",
+      "N": 32,
+      "balanced": false,
+      "per_tensor": false
+    },
+    {
+      "id": "random_n128_channel",
+      "N": 128,
+      "balanced": false,
+      "per_tensor": false
+    },
+    {
+      "id": "random_n512_channel",
+      "N": 512,
+      "balanced": false,
+      "per_tensor": false
+    },
+    {
+      "id": "random_n2048_channel",
+      "N": 2048,
+      "balanced": false,
+      "per_tensor": false
+    },
+    {
+      "id": "balanced_n512_channel",
+      "N": 512,
+      "balanced": true,
+      "per_tensor": false
+    },
+    {
+      "id": "random_n512_tensor",
+      "N": 512,
+      "balanced": false,
+      "per_tensor": true
+    }
+  ]
+}

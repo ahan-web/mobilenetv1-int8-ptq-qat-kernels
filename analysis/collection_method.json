@@ -1,0 +1,17 @@
+{
+  "method": "original_model_preserve_all_tensors",
+  "normal_settings": {
+    "resolver": "AUTO",
+    "preserve_all_tensors": false,
+    "num_threads": 8,
+    "batch": 128
+  },
+  "measurement_settings": {
+    "resolver": "AUTO",
+    "preserve_all_tensors": true,
+    "num_threads": 8,
+    "batch": 128
+  },
+  "required_validation": "Every output element exact against default configuration; INT8 classifier codes also directly compared.",
+  "limitation": "Preserving intermediates partitions delegation. Internal PW/GAP tensors of opaque normal delegate cannot be directly compared; report preserved-delegated measurement scope."
+}

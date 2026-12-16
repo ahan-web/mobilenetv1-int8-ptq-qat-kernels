@@ -1,0 +1,75 @@
+{
+  "training_seeds": [
+    0,
+    1,
+    2
+  ],
+  "sampling_seeds": [
+    0,
+    1,
+    2
+  ],
+  "baseline_recipe": {
+    "id": "B100_cutout",
+    "alpha": 0.5,
+    "epochs": 100,
+    "cutout_length": 16,
+    "optimizer": "Adam",
+    "lr": "step_51_76",
+    "initial_lr": 0.001,
+    "kernel_gradient_decay": 0.0
+  },
+  "baseline_report": "best native validation correct count after fixed100epochs; tie earliest",
+  "baseline_new_seed": 2,
+  "additional_lengths": [
+    5,
+    10,
+    20
+  ],
+  "additional_learning_rate": 1e-05,
+  "batch": 128,
+  "train_images": 45000,
+  "validation_images": 5000,
+  "calibration": {
+    "N": 512,
+    "method": "minmax",
+    "selection": "numpy.default_rng(sampling_seed).permutation(train_ids)[:512]",
+    "augmentation": false
+  },
+  "selection": "maximize sum of validation E correct counts across3training x3sampling for each5/10/20; tie shortest; C/D same chosen length",
+  "baseline_reuse": {
+    "0": {
+      "model": "main/runs/B100_cutout_s0/best.keras",
+      "training_input_folder": "main/inputs/s0"
+    },
+    "1": {
+      "model": "main/runs/B100_cutout_s1/best.keras",
+      "training_input_folder": "main/inputs/s1"
+    }
+  },
+  "quantization": {
+    "PTQ": {
+      "_experimental_disable_per_channel_quantization_for_dense_layers": true,
+      "representative_images": 512,
+      "method": "minmax",
+      "weight_default_per_channel_other_layers": true
+    },
+    "QAT": {
+      "Dense_QuantizeConfig": "tfmot default",
+      "weight_bits": 8,
+      "weight_symmetric": true,
+      "weight_narrow_range": true,
+      "Dense_per_axis": false,
+      "activation_per_axis": false
+    },
+    "expected_TFLite": {
+      "CONV_2D_weight_axis": 0,
+      "DEPTHWISE_CONV_2D_weight_axis": 3,
+      "FULLY_CONNECTED_weight_unit": "per_tensor",
+      "weight_zero_point": 0,
+      "activation_unit": "per_tensor",
+      "activation_zero_point": "learned/calibrated, not forced numerically identical",
+      "bias_scale": "input_scale times weight_scale"
+    }
+  }
+}

@@ -1,0 +1,46 @@
+WORKER_COMPLETE train B100_cutout 0
+WORKER_COMPLETE train B100_cutout 1
+MAIN_WORKER_COMPLETE prepare 2 baseline 100 False
+MAIN_WORKER_COMPLETE train 2 baseline 100 False
+MAIN_WORKER_COMPLETE deploy_baseline 0 baseline 100 False
+MAIN_WORKER_COMPLETE train 0 ordinary 5 False
+MAIN_WORKER_COMPLETE train 0 qat 5 False
+MAIN_WORKER_COMPLETE deploy_extra 0 baseline 5 False
+MAIN_WORKER_COMPLETE train 0 ordinary 10 False
+MAIN_WORKER_COMPLETE train 0 qat 10 False
+MAIN_WORKER_COMPLETE deploy_extra 0 baseline 10 False
+MAIN_WORKER_COMPLETE train 0 ordinary 20 False
+MAIN_WORKER_COMPLETE train 0 qat 20 False
+MAIN_WORKER_COMPLETE deploy_extra 0 baseline 20 False
+MAIN_WORKER_COMPLETE deploy_baseline 1 baseline 100 False
+MAIN_WORKER_COMPLETE train 1 ordinary 5 False
+MAIN_WORKER_COMPLETE train 1 qat 5 False
+MAIN_WORKER_COMPLETE deploy_extra 1 baseline 5 False
+MAIN_WORKER_COMPLETE train 1 ordinary 10 False
+MAIN_WORKER_COMPLETE train 1 qat 10 False
+MAIN_WORKER_COMPLETE deploy_extra 1 baseline 10 False
+MAIN_WORKER_COMPLETE train 1 ordinary 20 False
+MAIN_WORKER_COMPLETE train 1 qat 20 False
+MAIN_WORKER_COMPLETE deploy_extra 1 baseline 20 False
+MAIN_WORKER_COMPLETE deploy_baseline 2 baseline 100 False
+MAIN_WORKER_COMPLETE train 2 ordinary 5 False
+MAIN_WORKER_COMPLETE train 2 qat 5 False
+MAIN_WORKER_COMPLETE deploy_extra 2 baseline 5 False
+MAIN_WORKER_COMPLETE train 2 ordinary 10 False
+MAIN_WORKER_COMPLETE train 2 qat 10 False
+MAIN_WORKER_COMPLETE deploy_extra 2 baseline 10 False
+MAIN_WORKER_COMPLETE train 2 ordinary 20 False
+MAIN_WORKER_COMPLETE train 2 qat 20 False
+MAIN_WORKER_COMPLETE deploy_extra 2 baseline 20 False
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+ONE_SHOT_TEST_COMPLETE
+STATISTICS_COMPLETE 113
+2026-11-11T16:30:12.620414+09:00 커널 짝 비교: 시드 0, B 완료
+2026-11-11T16:30:18.163534+09:00 커널 짝 비교: 시드 0, D 완료
+2026-11-11T16:30:23.237063+09:00 커널 짝 비교: 시드 0, E 완료
+2026-11-11T16:30:29.429021+09:00 커널 짝 비교: 시드 1, B 완료
+2026-11-11T16:30:34.661028+09:00 커널 짝 비교: 시드 1, D 완료
+2026-11-11T16:30:40.881786+09:00 커널 짝 비교: 시드 1, E 완료
+2026-11-11T16:30:46.320924+09:00 커널 짝 비교: 시드 2, B 완료
+2026-11-11T16:30:53.056976+09:00 커널 짝 비교: 시드 2, D 완료
+2026-11-11T16:30:59.128851+09:00 커널 짝 비교: 시드 2, E 완료
