@@ -2,6 +2,8 @@ MobileNetV1 on CIFAR-10: comparing INT8 PTQ and QAT under matched training budge
 
 # MobileNetV1의 INT8 양자화와 추론 커널 비교
 
+Full term project report: [PDF](docs/term-project-report.pdf)
+
 ## 문제
 
 양자화 인식 학습(QAT) 뒤에 정확도가 올랐다면, 양자화를 모사한 효과와 학습을 더 한 효과를 어떻게 구분할 수 있을까? 같은 정수 모델도 추론 커널을 바꾸면 예측이 달라지는지 함께 살펴봤다.
