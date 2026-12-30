@@ -4,6 +4,11 @@ MobileNetV1 on CIFAR-10: comparing INT8 PTQ and QAT under matched training budge
 
 Full term project report: [PDF](docs/term-project-report.pdf)
 
+## 공개본 참고문헌 안내
+
+- 16쪽 [8]의 두 주소를 [STM32 이미지 분류 모델 양자화 가이드(고정본)](https://github.com/STMicroelectronics/stm32ai-modelzoo-services/blob/a07f68a173bb42169e0dea9dbe0ae3a73f9e35a3/image_classification/docs/README_QUANTIZATION.md)와 [ST Edge AI Core 4.1.0의 양자화 모델 지원 문서](https://dev.st.com/edge-ai-docs/st-edge-ai-core/4.1.0/en/docs/user-manual/core-quantization.html)로 갱신했다. PDF의 열람일은 제출 당시 자료를 기준으로 한다.
+- 15쪽 [2]의 CVF 페이지에서 접근이 제한되면(HTTP 403) [같은 논문의 arXiv 사전 공개본](https://arxiv.org/abs/1712.05877)을 읽을 수 있다.
+
 ## 문제
 
 양자화 인식 학습(QAT) 뒤에 정확도가 올랐다면, 양자화를 모사한 효과와 학습을 더 한 효과를 어떻게 구분할 수 있을까? 같은 정수 모델도 추론 커널을 바꾸면 예측이 달라지는지 함께 살펴봤다.
