@@ -2,7 +2,25 @@ MobileNetV1 on CIFAR-10: comparing INT8 PTQ and QAT under matched training budge
 
 # MobileNetV1의 INT8 양자화와 추론 커널 비교
 
-Full term project report: [PDF](docs/term-project-report.pdf)
+**Lower logit error did not guarantee higher accuracy.** Subtracting the mean error reduced [validation logit MSE](reference/mean_residual_components.csv) in **9/9 settings**, from **0.05796 to 0.05530** on average (−4.58%). [Accuracy](reference/confirmatory_CE_tests.csv) rose in five settings, fell in two and stayed flat in two. None of these accuracy changes was significant after Holm correction of the nine McNemar tests.
+
+**With ten extra epochs on both paths**, ordinary fine-tuning followed by PTQ reached [90.3833% on the official test set](reference/model_accuracy.csv) and QAT reached **90.4433%**. The difference was **+0.0600 percentage points**. The [paired 95% interval](reference/test_pairs.csv) included zero (−0.0344 to +0.1544 points). This comparison used the original models without the diagnostic correction.
+
+Run `python3 summarize.py` from the repository root to [summarize the archived CSVs](summarize.py) with the standard library. The script reads the stored interval. Repeating the [paired bootstrap](main/test/code/paired_statistics.py) would require the original per-image test predictions. [Full report in Korean (PDF)](docs/term-project-report.pdf)
+
+## What changed on the validation set?
+
+For the [correction analysis](analysis/code/stage2.py), I estimated each logit’s mean error relative to the corresponding FP32 model on 512 separately sampled training images. I subtracted it offline from the logits collected with XNNPACK for 5,000 validation images. The nine settings combine three training seeds with three paths at model sampling seed 0. Each row below averages the three training seeds. Changes use the ratio of unrounded means.
+
+| INT8 path | Mean MSE before | Mean MSE after | Change |
+| --- | ---: | ---: | ---: |
+| B · Immediate PTQ | 0.03606 | 0.03446 | −4.44% |
+| D · Fine-tuning then PTQ | 0.03574 | 0.03291 | −7.92% |
+| E · QAT | 0.10207 | 0.09854 | −3.46% |
+
+**Changing CPU kernels changed predictions.** On the same model files and images, [TFLite built-in kernels and XNNPACK](reference/kernel_output_comparison.csv) disagreed on **174 of 45,000 model–image pairs**. Of those, [148 had a tie for the highest probability](reference/prediction_changes.csv) on at least one side. The validation accuracy gap (E minus D) was −0.0067 percentage points with built-in kernels and +0.1467 with XNNPACK. These results concern output agreement. Device speed and memory use need separate measurements.
+
+The official test comparison above averages three training seeds crossed with three sampling seeds per INT8 path. The interval resamples the same 10,000 images across fixed models and excludes variation from retraining.
 
 ## 공개본 참고문헌 안내
 
@@ -29,6 +47,7 @@ CIFAR-10 학습 자료를 계층 표집으로 학습 45,000장과 검증 5,000�
 
 ```bash
 python3 summarize.py
+python3 -B -m unittest test_summarize
 ```
 
 GPU 재학습 전 과정은 이 사본에서 끝까지 재실행해 검증하지 않았다. 검증한 범위는 `summarize.py`로 포함된 CSV에서 결과표를 다시 계산한 것이다.
